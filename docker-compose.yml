@@ -1,0 +1,32 @@
+services:
+  ai-worker:
+    build: ./services/ai-worker
+    ports:
+      - "8000:8000"
+    environment:
+      - LOG_LEVEL=info
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - AI_WORKER_URL=http://ai-worker:8000
+      - PORT=8080
+    depends_on:
+      ai-worker:
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8080
+    depends_on:
+      - gateway

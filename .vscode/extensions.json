@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "VibeForge — polyglot Go + Python + TypeScript project",
+    "Run: make worker (terminal 1), make gateway (terminal 2), make web (terminal 3)",
+    "Or: docker compose up --build",
+    "See docs/HH.md for resume text"
+  ]
+}

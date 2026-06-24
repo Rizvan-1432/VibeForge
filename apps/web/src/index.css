@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #0a0a0f;
+  color: #e4e4e7;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(18, 18, 26, 0.85);
+  border: 1px solid #2a2a3a;
+  backdrop-filter: blur(12px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #06b6d4, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem 0.35rem 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid #3f3f46;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.locale-toggle:hover {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25);
+}
+
+.locale-flag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.locale-flag-stripe {
+  flex: 1;
+}
+
+.locale-flag-stripe--ru-white {
+  background: #fff;
+}
+
+.locale-flag-stripe--ru-blue {
+  background: #0039a6;
+}
+
+.locale-flag-stripe--ru-red {
+  background: #d52b1e;
+}
+
+.locale-flag-stripe--uk-1 {
+  background: #012169;
+}
+
+.locale-flag-stripe--uk-2 {
+  background: #fff;
+}
+
+.locale-flag-stripe--uk-3 {
+  background: #c8102e;
+}
